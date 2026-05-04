@@ -1,0 +1,26 @@
+services:
+  teamspeak:
+    image: teamspeak:latest
+    container_name: teamspeak
+    hostname: teamspeak
+    restart: unless-stopped
+    
+    ports:
+      - "2061:9987/udp"   # голос
+      - "2062:10011/tcp" # ServerQuery
+      - "2063:30033/tcp" # file transfer
+    
+    environment:
+      TS3SERVER_LICENSE: accept
+      TS3SERVER_SERVERADMIN_PASSWORD: ${TS3SERVER_SERVERADMIN_PASSWORD:-changeme}
+      TS3SERVER_SERVER_NAME: ${TS3SERVER_SERVER_NAME:-My TeamSpeak Server}
+      TS3SERVER_MAXCLIENTS: 32
+      TS3SERVER_DEFAULT_CHANNEL_NAME: ${TS3SERVER_DEFAULT_CHANNEL_NAME:-Welcome to TeamSpeak!}
+      TS3SERVER_DEFAULT_CHANNEL_PASSWORD: ${TS3SERVER_DEFAULT_CHANNEL_PASSWORD:-}
+
+    volumes:
+      - ts3_data:/var/ts3server
+
+volumes:
+  ts3_data:
+    driver: local
